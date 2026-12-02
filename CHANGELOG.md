@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/Akurganow/is/compare/v1.7.0...v1.7.1) (2026-12-02)
+
+### Bug Fixes
+
+* **is-array-of:** bound the scan by the initial array length ([1a698f5](https://github.com/Akurganow/is/commit/1a698f596eaff18aaf86b6039df097b59806d885))
+* **is-array-of:** treat sparse-array holes as undefined ([cedab67](https://github.com/Akurganow/is/commit/cedab67d535534c21d5c837a74275e12cf1f7cf1))
+
 ## [1.7.0](https://github.com/Akurganow/is/compare/v1.6.0...v1.7.0) (2026-08-21)
 
 ### Features
