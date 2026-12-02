@@ -25,7 +25,16 @@ module.exports = {
 		],
 	},
 	clearMocks: true,
+	collectCoverageFrom: ['src/**/*.ts'],
 	collectCoverage: false,
 	coverageDirectory: 'coverage',
 	coverageProvider: 'v8',
+	coverageThreshold: {
+		global: {
+			statements: 100,
+			branches: 100,
+			functions: 100,
+			lines: 100,
+		},
+	},
 }
