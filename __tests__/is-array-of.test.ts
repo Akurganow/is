@@ -64,4 +64,31 @@ describe('isArrayOf', () => {
 	test('returns false for a typed array (only true arrays are accepted)', () => {
 		expect(isArrayOf(new Int8Array(2), 'number')).toBe(false)
 	})
+	test('treats holes in sparse arrays as undefined', () => {
+		// biome-ignore lint/suspicious/noSparseArray: holes are the case under test
+		expect(isArrayOf([1, , 2], 'number')).toBe(false)
+		// biome-ignore lint/suspicious/noSparseArray: holes are the case under test
+		expect(isArrayOf([, ,], 'number')).toBe(false)
+		// biome-ignore lint/suspicious/noSparseArray: holes are the case under test
+		expect(isArrayOf([, ,], 'undefined')).toBe(true)
+		expect(isArrayOf(new Array(3), 'undefined')).toBe(true)
+	})
+	test('does not visit elements appended while it runs', () => {
+		const values: number[] = [1, 1]
+		let appended = 0
+		const grow = (): number => {
+			if (appended < 100) {
+				appended++
+				Object.defineProperty(values, values.length, {
+					configurable: true,
+					enumerable: true,
+					get: grow,
+				})
+			}
+			return 1
+		}
+		Object.defineProperty(values, 1, { get: grow })
+		expect(isArrayOf(values, 'number')).toBe(true)
+		expect(appended).toBe(1)
+	})
 })
