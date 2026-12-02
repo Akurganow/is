@@ -14,6 +14,29 @@ The package ships two builds selected automatically via the `exports` map:
 
 Every function is small and self-contained; `detect` in particular depends only on `getTag` (about ten lines total) since v1.6.0.
 
+## Camel-case aliases
+
+Since v1.8.0, checks whose export name does not follow the built-in's casing are also exported under a camel-case alias. Each alias is the same function object as the original name (`isRegExp === isRegexp`), so both can be used interchangeably; the original names are kept.
+
+| Alias                 | Original              |
+| --------------------- | --------------------- |
+| `isArrayBuffer`       | `isArraybuffer`       |
+| `isBigInt`            | `isBigint`            |
+| `isBigInt64Array`     | `isBigint64array`     |
+| `isBigUint64Array`    | `isBiguint64array`    |
+| `isFloat32Array`      | `isFloat32array`      |
+| `isFloat64Array`      | `isFloat64array`      |
+| `isInt8Array`         | `isInt8array`         |
+| `isInt16Array`        | `isInt16array`        |
+| `isInt32Array`        | `isInt32array`        |
+| `isUint8Array`        | `isUint8array`        |
+| `isUint8ClampedArray` | `isUint8clampedarray` |
+| `isUint16Array`       | `isUint16array`       |
+| `isUint32Array`       | `isUint32array`       |
+| `isRegExp`            | `isRegexp`            |
+| `isWeakMap`           | `isWeakmap`           |
+| `isWeakSet`           | `isWeakset`           |
+
 ## Functions
 
 ### `detect`

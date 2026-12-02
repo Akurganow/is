@@ -109,4 +109,22 @@ export {
 	isUndefined,
 	isWeakmap,
 	isWeakset,
+	// Camel-case aliases: the same function objects under the names the
+	// modules use themselves (and that match the built-in constructors).
+	isArraybuffer as isArrayBuffer,
+	isBigint as isBigInt,
+	isBigint64array as isBigInt64Array,
+	isBiguint64array as isBigUint64Array,
+	isFloat32array as isFloat32Array,
+	isFloat64array as isFloat64Array,
+	isInt8array as isInt8Array,
+	isInt16array as isInt16Array,
+	isInt32array as isInt32Array,
+	isUint8array as isUint8Array,
+	isUint8clampedarray as isUint8ClampedArray,
+	isUint16array as isUint16Array,
+	isUint32array as isUint32Array,
+	isRegexp as isRegExp,
+	isWeakmap as isWeakMap,
+	isWeakset as isWeakSet,
 }
