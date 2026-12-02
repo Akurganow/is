@@ -34,20 +34,43 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Typecheck sources
+        run: npm run typecheck
+
       - name: Typecheck tests
         run: npm run typecheck:tests
 
+      # The types check compiles consumers against the built declarations.
+      - name: Build
+        run: npm run build
+
+      - name: Typecheck consumers of the built package
+        run: npm run test:types
+
+  # Jest's dev tree needs Node 20+; Node 18 is covered by test-dist below.
   test-node:
     strategy:
       fail-fast: false
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
-          - windows-latest
         node-version:
-          - "lts/*"
-          - "latest"
+          - "20"
+          - "22"
+          - "24"
+          - "26"
+        include:
+          - os: ubuntu-latest
+            node-version: "26"
+            coverage: true
+          - os: macos-latest
+            node-version: "lts/*"
+          - os: macos-latest
+            node-version: "latest"
+          - os: windows-latest
+            node-version: "lts/*"
+          - os: windows-latest
+            node-version: "latest"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -62,7 +85,13 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Run jest tests
+        if: ${{ !matrix.coverage }}
         run: npm test
+
+      # Coverage runs once; jest.config.js enforces the 100% threshold.
+      - name: Run jest tests with coverage
+        if: ${{ matrix.coverage }}
+        run: npm run test:coverage
 
   test-bun:
     strategy:
@@ -113,3 +142,47 @@ jobs:
           name: lib
           path: lib
           retention-days: 30
+
+  # Smoke-tests the built package (CJS require, ESM import) on every
+  # supported Node major, without installing devDependencies: the tests use
+  # only node:test and node builtins, so Node 18 is covered too.
+  test-dist:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+        node-version:
+          - "18.18.0" # engines.node floor
+          - "18"
+          - "20"
+          - "22"
+          - "24"
+          - "26"
+        include:
+          - os: macos-latest
+            node-version: "18"
+          - os: macos-latest
+            node-version: "26"
+          - os: windows-latest
+            node-version: "18"
+          - os: windows-latest
+            node-version: "26"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: lib
+          path: lib
+
+      - name: Run built-package smoke tests
+        run: npm run test:dist
