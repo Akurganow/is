@@ -133,12 +133,14 @@ console.log(isArrayOf(['a', 'b', 3], 'string')) // Output: false
 ```
 
 The `type` argument is one of the all-lowercase type names returned by `detect`.
+Holes in sparse arrays count as `undefined`, so `isArrayOf([1, , 2], 'number')` returns false.
 
 ### `isArrayOfSame`
 
 Checks if a given array contains only elements of the same type.
 Each element's type is determined with `detect`, so all elements must share the same detected type.
 A non-array value or an empty array returns false.
+Holes in sparse arrays count as `undefined`, so `isArrayOfSame([1, , 2])` returns false.
 
 ```javascript
 import { isArrayOfSame } from '@plq/is'

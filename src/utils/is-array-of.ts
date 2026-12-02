@@ -7,6 +7,7 @@ import detect from './detect.js'
  * This function uses the `detect` function to determine the type of each element in the array.
  * If all elements are of the specified type, the function returns true. Otherwise, it returns false.
  * A non-array value or an empty array will return false.
+ * Holes in sparse arrays are treated as `undefined`, just as `value[i]` reads them.
  *
  * @param {unknown} value - The array to check.
  * @param {string} type - The type to check against. This should be one of the types that the `detect` function can recognize.
@@ -15,5 +16,9 @@ import detect from './detect.js'
 export default function isArrayOf(value: unknown, type: string): boolean {
 	if (!Array.isArray(value) || isEmptyArray(value)) return false
 
-	return !value.some((item) => detect(item) !== type)
+	for (let i = 0; i < value.length; i++) {
+		if (detect(value[i]) !== type) return false
+	}
+
+	return true
 }

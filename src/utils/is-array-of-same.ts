@@ -6,6 +6,7 @@ import detect from './detect.js'
  * This function uses the `detect` function to determine the type of each element in the array.
  * If all elements have the same detected type, the function returns true. Otherwise, it returns false.
  * A non-array value or an empty array will return false.
+ * Holes in sparse arrays are treated as `undefined`, just as `value[i]` reads them.
  *
  * @param {unknown} value - The array to check.
  * @returns {boolean} True if all elements in the array are of the same detected type, false otherwise.
@@ -17,5 +18,9 @@ export default function isArrayOfSame(value: unknown): boolean {
 
 	const firstElementType = detect(value[0])
 
-	return value.every((item) => detect(item) === firstElementType)
+	for (let i = 1; i < value.length; i++) {
+		if (detect(value[i]) !== firstElementType) return false
+	}
+
+	return true
 }

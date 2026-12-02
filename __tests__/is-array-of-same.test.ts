@@ -72,4 +72,12 @@ describe('isArrayOfSame', () => {
 	test('returns false for a typed array (only true arrays are accepted)', () => {
 		expect(isArrayOfSame(new Uint8Array(2))).toBe(false)
 	})
+	test('treats holes in sparse arrays as undefined', () => {
+		// biome-ignore lint/suspicious/noSparseArray: holes are the case under test
+		expect(isArrayOfSame([1, , 2])).toBe(false)
+		// biome-ignore lint/suspicious/noSparseArray: holes are the case under test
+		expect(isArrayOfSame([, ,])).toBe(true)
+		// biome-ignore lint/suspicious/noSparseArray: holes are the case under test
+		expect(isArrayOfSame([undefined, ,])).toBe(true)
+	})
 })
