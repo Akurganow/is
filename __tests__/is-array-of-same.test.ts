@@ -80,4 +80,22 @@ describe('isArrayOfSame', () => {
 		// biome-ignore lint/suspicious/noSparseArray: holes are the case under test
 		expect(isArrayOfSame([undefined, ,])).toBe(true)
 	})
+	test('does not visit elements appended while it runs', () => {
+		const values: number[] = [1, 1]
+		let appended = 0
+		const grow = (): number => {
+			if (appended < 100) {
+				appended++
+				Object.defineProperty(values, values.length, {
+					configurable: true,
+					enumerable: true,
+					get: grow,
+				})
+			}
+			return 1
+		}
+		Object.defineProperty(values, 1, { get: grow })
+		expect(isArrayOfSame(values)).toBe(true)
+		expect(appended).toBe(1)
+	})
 })

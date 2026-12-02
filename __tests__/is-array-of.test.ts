@@ -73,4 +73,22 @@ describe('isArrayOf', () => {
 		expect(isArrayOf([, ,], 'undefined')).toBe(true)
 		expect(isArrayOf(new Array(3), 'undefined')).toBe(true)
 	})
+	test('does not visit elements appended while it runs', () => {
+		const values: number[] = [1, 1]
+		let appended = 0
+		const grow = (): number => {
+			if (appended < 100) {
+				appended++
+				Object.defineProperty(values, values.length, {
+					configurable: true,
+					enumerable: true,
+					get: grow,
+				})
+			}
+			return 1
+		}
+		Object.defineProperty(values, 1, { get: grow })
+		expect(isArrayOf(values, 'number')).toBe(true)
+		expect(appended).toBe(1)
+	})
 })

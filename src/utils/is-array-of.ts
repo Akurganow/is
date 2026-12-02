@@ -16,7 +16,11 @@ import detect from './detect.js'
 export default function isArrayOf(value: unknown, type: string): boolean {
 	if (!Array.isArray(value) || isEmptyArray(value)) return false
 
-	for (let i = 0; i < value.length; i++) {
+	// Fix the bound up front, as `some` did: an element getter that appends
+	// to the array must not extend the scan.
+	const length = value.length
+
+	for (let i = 0; i < length; i++) {
 		if (detect(value[i]) !== type) return false
 	}
 

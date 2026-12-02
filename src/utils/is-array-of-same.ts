@@ -18,7 +18,11 @@ export default function isArrayOfSame(value: unknown): boolean {
 
 	const firstElementType = detect(value[0])
 
-	for (let i = 1; i < value.length; i++) {
+	// Fix the bound up front, as `every` did: an element getter that appends
+	// to the array must not extend the scan.
+	const length = value.length
+
+	for (let i = 1; i < length; i++) {
 		if (detect(value[i]) !== firstElementType) return false
 	}
 
