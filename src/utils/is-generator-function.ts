@@ -1,11 +1,16 @@
 import getTag from './get-tag.js'
+import hasConstructorNamed from './has-constructor-named.js'
 
-function hasConstructorNamed(value: unknown, name: string): boolean {
-	const ctor = (value as { constructor?: unknown }).constructor
-
-	return typeof ctor === 'function' && ctor.name === name
-}
-
+/**
+ * Checks if a given value is a generator function or an async generator function.
+ *
+ * Requires both the `[object GeneratorFunction]` / `[object AsyncGeneratorFunction]`
+ * tag and a matching constructor name. This rejects casual `Symbol.toStringTag`
+ * spoofs but is not a brand check.
+ *
+ * @param {unknown} value - The value to check.
+ * @returns {boolean} True if the value is a (async) generator function, false otherwise.
+ */
 export default function isGeneratorFunction(
 	value: unknown,
 ): value is (

@@ -1,5 +1,14 @@
 import getTag from './get-tag.js'
 
+/**
+ * Checks if a given value is a `Promise`.
+ *
+ * Requires the `[object Promise]` tag and callable `then`, `catch` and
+ * `finally`, so it also accepts native promises from another realm.
+ *
+ * @param {unknown} value - The value to check.
+ * @returns {boolean} True if the value is a `Promise`, false otherwise.
+ */
 export default function isPromise<T = unknown>(
 	value: unknown,
 ): value is Promise<T> {
