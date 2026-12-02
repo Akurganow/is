@@ -5,6 +5,11 @@
 
 Small utility package that provides a set of functions to check if a given argument is of a certain type
 
+## Supported runtimes
+
+- **Node.js 18.18+** — both `require('@plq/is')` (CommonJS) and `import` (ESM) work, with TypeScript declarations for each. CI smoke-tests the built package on Node 18, 20, 22, 24 and 26.
+- **Bun** — the test suite also runs under Bun 1.3 and 1.4 in CI.
+
 ## Bundling and tree-shaking
 
 The package ships two builds selected automatically via the `exports` map:
