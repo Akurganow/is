@@ -639,7 +639,7 @@ Checks if a given value is an arguments object.
 ```javascript
 import { isArguments } from '@plq/is'
 
-const args = (function() {
+const args = (function () {
 	return arguments
 })()
 
