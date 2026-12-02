@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/Akurganow/is/compare/v1.7.1...v1.8.0) (2026-12-02)
+
+### Features
+
+* add camel-case aliases such as isRegExp and isUint8Array ([931dffc](https://github.com/Akurganow/is/commit/931dffc5d7c0a82814264566ac667326e815142e))
+* type predicates for isEmptyArray and isPrimitive ([c8d0556](https://github.com/Akurganow/is/commit/c8d05560d6e89ba41ebec9336b1f2b036c098460))
+
 ## [1.7.1](https://github.com/Akurganow/is/compare/v1.7.0...v1.7.1) (2026-12-02)
 
 ### Bug Fixes
