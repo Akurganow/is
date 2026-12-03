@@ -16,6 +16,11 @@
 	"assist": {
 		"enabled": false
 	},
+	"markdown": {
+		"parser": {
+			"frontmatter": true
+		}
+	},
 	"linter": {
 		"enabled": true,
 		"rules": {
