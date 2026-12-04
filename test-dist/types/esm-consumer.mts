@@ -14,6 +14,13 @@ import { isNotAnExport } from '@plq/is'
 
 void isNotAnExport
 
+import isFunctionSubpath from '@plq/is/is-function'
+import detectSubpath from '@plq/is/detect'
+// @ts-expect-error internal helpers are not exported
+import hasConstructorNamed from '@plq/is/has-constructor-named'
+
+void hasConstructorNamed
+
 // The named imports must resolve to the built declarations with real types:
 // if they resolved to `any`, the @ts-expect-error lines below would be unused
 // and tsc would fail.
@@ -50,17 +57,9 @@ void kind
 void ofNumbers
 void empty
 
-import isFunctionSubpath from '@plq/is/is-function'
-import detectSubpath from '@plq/is/detect'
-// @ts-expect-error internal helpers are not exported
-import hasConstructorNamed from '@plq/is/has-constructor-named'
-
-void hasConstructorNamed
-
 if (isFunctionSubpath(value)) {
-	// @ts-expect-error a narrowed Function is not a number
-	const wrongFn: number = value
-	void wrongFn
+	const fnName: string = value.name
+	void fnName
 }
 // @ts-expect-error detect returns a string
 const wrongKind: number = detectSubpath(value)

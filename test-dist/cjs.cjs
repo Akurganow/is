@@ -37,27 +37,26 @@ test('every subpath requires to its CommonJS file with a default function', () =
 	}
 })
 
-test('a subpath default is the same function as the barrel export', () => {
-	assert.equal(
-		require('@plq/is/is-function').default,
-		require('@plq/is').isFunction,
-	)
-})
-
-test('internal helpers are not exported', () => {
-	for (const name of ['has-constructor-named', 'get-typed-array-tag']) {
-		assert.throws(() => require(`@plq/is/${name}`), {
-			code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
-		})
+test('every subpath default is a function the barrel exports', () => {
+	const barrel = Object.values(require('@plq/is'))
+	for (const name of subpaths) {
+		assert.ok(barrel.includes(require(`@plq/is/${name}`).default), name)
 	}
 })
 
-test('the is-* pattern exposes only the checks that src/index.ts exports', () => {
-	const files = readdirSync(join(__dirname, '..', 'lib', 'utils'))
-		.filter((f) => /^is-.*\.js$/.test(f))
+// Reads lib/, so run it on a clean build: tsc does not delete the output of
+// a removed source file.
+test('every lib/utils module outside subpaths is not exported', () => {
+	const internal = readdirSync(join(__dirname, '..', 'lib', 'utils'))
+		.filter((f) => f.endsWith('.js'))
 		.map((f) => f.slice(0, -3))
-	assert.deepEqual(
-		files.sort(),
-		subpaths.filter((n) => n.startsWith('is-')).sort(),
-	)
+		.filter((name) => !subpaths.includes(name))
+	assert.ok(internal.length > 0, 'lib/utils has internal helpers')
+	for (const name of internal) {
+		assert.throws(
+			() => require(`@plq/is/${name}`),
+			{ code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' },
+			`${name} is public: "./is-*" in package.json exports every lib/utils/is-*.js. Export it from src/index.ts, or name an internal helper without the is- prefix.`,
+		)
+	}
 })

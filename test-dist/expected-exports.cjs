@@ -32,6 +32,8 @@ for (const line of block[1].split('\n')) {
 	names.push(alias ?? original)
 }
 
+// Every ./utils module that src/index.ts imports is public as
+// `@plq/is/<name>` through `exports` in package.json; the rest stay internal.
 const subpaths = [...source.matchAll(/from '\.\/utils\/([\w-]+)\.js'/g)].map(
 	(m) => m[1],
 )

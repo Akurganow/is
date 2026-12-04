@@ -17,7 +17,7 @@ The package ships two builds selected automatically via the `exports` map:
 - **ESM** (`import { isString } from '@plq/is'`) — used by modern bundlers (webpack, Rollup, Vite, esbuild) and by Node.js `import`. Combined with `"sideEffects": false`, bundlers tree-shake it per function: importing a single check pulls in only that check and its direct dependencies (a one-import bundle is a few hundred bytes, not the whole library).
 - **CommonJS** (`require('@plq/is')`) — the classic build. A CJS barrel cannot be reliably tree-shaken by bundlers, so bundling through `require` includes the whole library (~a few KB). Prefer `import`, or a subpath (below), when bundle size matters.
 
-Since v1.9.0 every check, `detect` and `getTag` also has its own subpath, named after its file: `@plq/is/is-function`, `@plq/is/detect`, `@plq/is/get-tag`. Typed-array checks keep the lowercase file name, so `isUint8Array` is `@plq/is/is-uint8array`. Each subpath has a default export:
+Since v1.9.0 every check, `detect` and `getTag` also has its own subpath: the name in kebab case, such as `@plq/is/is-empty-array`, `@plq/is/is-nan`, `@plq/is/detect` and `@plq/is/get-tag`. A camel-case alias from the [table below](#camel-case-aliases) has no subpath of its own: use its original name, so `isRegExp` is `@plq/is/is-regexp` and `isUint8Array` is `@plq/is/is-uint8array`. Each subpath has a default export:
 
 ```js
 // ESM and TypeScript
@@ -27,7 +27,7 @@ import isFunction from '@plq/is/is-function'
 const isFunction = require('@plq/is/is-function').default
 ```
 
-Bundling one subpath through `require` pulls in only that check and its helpers, not the whole library.
+Bundling one subpath through `require` pulls in only that check and its helpers, not the whole library. TypeScript resolves subpath types under `moduleResolution` `node16`, `nodenext` or `bundler`; the legacy `node10` ignores `exports` and cannot find them.
 
 Every function is small and self-contained; `detect` in particular depends only on `getTag` (about ten lines total) since v1.6.0.
 

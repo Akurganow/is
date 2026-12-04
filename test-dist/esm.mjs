@@ -43,21 +43,16 @@ test('ESM representative behaviour', () => {
 	checkBehaviour(api)
 })
 
-test('a subpath default import resolves to the ESM file', () => {
+test('a subpath default import is the barrel function', () => {
 	assert.equal(isFunction, api.isFunction)
-	assert.notEqual(isFunction, require('@plq/is/is-function').default)
 })
 
+// Identity, not a path: import.meta.resolve is missing on the Node 18.18
+// floor. The ESM and CJS builds are separate module instances.
 test('every subpath imports from the ESM tree', async () => {
 	for (const name of subpaths) {
 		const mod = await import(`@plq/is/${name}`)
 		assert.equal(typeof mod.default, 'function', name)
 		assert.notEqual(mod.default, require(`@plq/is/${name}`).default, name)
 	}
-})
-
-test('internal helpers are not exported to import', async () => {
-	await assert.rejects(import('@plq/is/has-constructor-named'), {
-		code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
-	})
 })
