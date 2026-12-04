@@ -16,6 +16,39 @@
 			},
 			"default": "./lib/index.js"
 		},
+		"./is-*": {
+			"import": {
+				"types": "./lib/esm/utils/is-*.d.ts",
+				"default": "./lib/esm/utils/is-*.js"
+			},
+			"require": {
+				"types": "./lib/utils/is-*.d.ts",
+				"default": "./lib/utils/is-*.js"
+			},
+			"default": "./lib/utils/is-*.js"
+		},
+		"./detect": {
+			"import": {
+				"types": "./lib/esm/utils/detect.d.ts",
+				"default": "./lib/esm/utils/detect.js"
+			},
+			"require": {
+				"types": "./lib/utils/detect.d.ts",
+				"default": "./lib/utils/detect.js"
+			},
+			"default": "./lib/utils/detect.js"
+		},
+		"./get-tag": {
+			"import": {
+				"types": "./lib/esm/utils/get-tag.d.ts",
+				"default": "./lib/esm/utils/get-tag.js"
+			},
+			"require": {
+				"types": "./lib/utils/get-tag.d.ts",
+				"default": "./lib/utils/get-tag.js"
+			},
+			"default": "./lib/utils/get-tag.js"
+		},
 		"./package.json": "./package.json"
 	},
 	"sideEffects": false,

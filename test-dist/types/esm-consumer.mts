@@ -49,3 +49,19 @@ void sameFunction
 void kind
 void ofNumbers
 void empty
+
+import isFunctionSubpath from '@plq/is/is-function'
+import detectSubpath from '@plq/is/detect'
+// @ts-expect-error internal helpers are not exported
+import hasConstructorNamed from '@plq/is/has-constructor-named'
+
+void hasConstructorNamed
+
+if (isFunctionSubpath(value)) {
+	// @ts-expect-error a narrowed Function is not a number
+	const wrongFn: number = value
+	void wrongFn
+}
+// @ts-expect-error detect returns a string
+const wrongKind: number = detectSubpath(value)
+void wrongKind

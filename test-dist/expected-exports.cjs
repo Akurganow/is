@@ -32,4 +32,11 @@ for (const line of block[1].split('\n')) {
 	names.push(alias ?? original)
 }
 
-module.exports = { names, aliases }
+const subpaths = [...source.matchAll(/from '\.\/utils\/([\w-]+)\.js'/g)].map(
+	(m) => m[1],
+)
+
+if (subpaths.length === 0)
+	throw new Error('No `./utils/<name>.js` imports found in src/index.ts')
+
+module.exports = { names, aliases, subpaths }
