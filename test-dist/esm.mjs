@@ -6,9 +6,12 @@ import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import * as api from '@plq/is'
 import { isArrayBuffer, isArraybuffer, isString } from '@plq/is'
+import isFunction from '@plq/is/is-function'
+import expected from './expected-exports.cjs'
 import shared from './shared.cjs'
 
 const require = createRequire(import.meta.url)
+const { subpaths } = expected
 const { checkAliases, checkBehaviour, checkExports } = shared
 
 test('ESM exports every name from src/index.ts and nothing else', () => {
@@ -38,4 +41,18 @@ test('ESM camel-case aliases are the original functions', () => {
 
 test('ESM representative behaviour', () => {
 	checkBehaviour(api)
+})
+
+test('a subpath default import is the barrel function', () => {
+	assert.equal(isFunction, api.isFunction)
+})
+
+// Identity, not a path: import.meta.resolve is missing on the Node 18.18
+// floor. The ESM and CJS builds are separate module instances.
+test('every subpath imports from the ESM tree', async () => {
+	for (const name of subpaths) {
+		const mod = await import(`@plq/is/${name}`)
+		assert.equal(typeof mod.default, 'function', name)
+		assert.notEqual(mod.default, require(`@plq/is/${name}`).default, name)
+	}
 })

@@ -2,6 +2,8 @@
 // emits `get: function () { return x_1.default; }` getters that
 // cjs-module-lexer can statically parse — this keeps every named export
 // available to Node.js ESM consumers (`import { isString } from '@plq/is'`).
+// Each `./utils/<file>.js` imported here is also public as `@plq/is/<file>`
+// (see `exports` in package.json), so its file name cannot change.
 import detect from './utils/detect.js'
 import getTag from './utils/get-tag.js'
 import isArguments from './utils/is-arguments.js'
