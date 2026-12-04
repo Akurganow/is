@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.0](https://github.com/Akurganow/is/compare/v1.8.0...v1.9.0) (2026-12-04)
+
+### Features
+
+* export each check as a subpath ([#233](https://github.com/Akurganow/is/issues/233)) ([2ca9570](https://github.com/Akurganow/is/commit/2ca9570a73872dd59bfaa30fa60851b0c45da684))
+
 ## [1.8.0](https://github.com/Akurganow/is/compare/v1.7.1...v1.8.0) (2026-12-02)
 
 ### Features
