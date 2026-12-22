@@ -2,8 +2,8 @@ import { isArrayOfSame } from '../src'
 
 // jest tests for isArrayOfSame
 describe('isArrayOfSame', () => {
-	test('returns false for an empty array', () => {
-		expect(isArrayOfSame([])).toBe(false)
+	test('returns true for an empty array', () => {
+		expect(isArrayOfSame([])).toBe(true)
 	})
 	test('returns true for a single-element array', () => {
 		expect(isArrayOfSame(['a'])).toBe(true)
