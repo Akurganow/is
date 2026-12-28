@@ -179,7 +179,7 @@ Holes in sparse arrays count as `undefined`, so `isArrayOf([1, , 2], 'number')` 
 
 Checks if a given array contains only elements of the same type.
 Each element's type is determined with `detect`, so all elements must share the same detected type.
-A non-array value or an empty array returns false.
+An empty array returns true. A non-array value returns false.
 Holes in sparse arrays count as `undefined`, so `isArrayOfSame([1, , 2])` returns false.
 
 ```javascript
@@ -189,7 +189,7 @@ console.log(isArrayOfSame([1, 2, 3])) // Output: true
 console.log(isArrayOfSame([{}, {}])) // Output: true
 console.log(isArrayOfSame([1, 'a'])) // Output: false
 console.log(isArrayOfSame([() => {}, async () => {}])) // Output: false
-console.log(isArrayOfSame([])) // Output: false
+console.log(isArrayOfSame([])) // Output: true
 ```
 
 ### `isObject`
