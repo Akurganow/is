@@ -37,4 +37,30 @@ describe('isClass', () => {
 	test('returns false for arrow function', () => {
 		expect(isClass(() => {})).toBe(false)
 	})
+
+	test('returns false for a function whose prototype is null', () => {
+		// biome-ignore lint/complexity/useArrowFunction: a function expression is deliberately under test
+		const value = function () {}
+		Object.setPrototypeOf(value, null)
+		expect(isClass(value)).toBe(false)
+	})
+
+	test('returns false when toString is replaced with class source', () => {
+		// biome-ignore lint/complexity/useArrowFunction: a function expression is deliberately under test
+		const value = function () {}
+		value.toString = () => 'class X {}'
+		expect(value.toString()).toBe('class X {}')
+		expect(isClass(value)).toBe(false)
+	})
+
+	test('returns true for a class with its own static toString', () => {
+		// biome-ignore lint/complexity/noStaticOnlyClass: the regression is a class whose own member is static toString
+		class Value {
+			static toString() {
+				return 'not a class'
+			}
+		}
+		expect(Value.toString()).toBe('not a class')
+		expect(isClass(Value)).toBe(true)
+	})
 })

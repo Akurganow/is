@@ -672,7 +672,7 @@ console.log(isClass(new Test())) // Output: false
 console.log(isClass(() => {})) // Output: false
 ```
 
-> Note: `isClass` inspects the function's source text, so classes transpiled to plain functions (e.g. by TypeScript or Babel targeting ES5) are not detected.
+> Note: `isClass` reads the function's source with `Function.prototype.toString`. That text check cannot detect a bound class, a Proxy around a class, or a class compiled to an ES5 function (for example TypeScript or Babel targeting ES5).
 
 ### `isArguments`
 
