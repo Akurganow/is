@@ -11,9 +11,9 @@ import isObject from './is-object.js'
  * @param {unknown} obj - The value to check.
  * @returns {boolean} True if the value is a plain object, false otherwise.
  */
-export default function isPlainObject<V = unknown>(
+export default function isPlainObject(
 	obj: unknown,
-): obj is Record<string | number | symbol, V> {
+): obj is Record<PropertyKey, unknown> {
 	if (!isObject(obj)) {
 		return false
 	}

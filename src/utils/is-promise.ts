@@ -9,9 +9,7 @@ import getTag from './get-tag.js'
  * @param {unknown} value - The value to check.
  * @returns {boolean} True if the value is a `Promise`, false otherwise.
  */
-export default function isPromise<T = unknown>(
-	value: unknown,
-): value is Promise<T> {
+export default function isPromise(value: unknown): value is Promise<unknown> {
 	if (getTag(value) !== '[object Promise]') return false
 
 	// The predicate narrows to the full Promise interface, so demand the

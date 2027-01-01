@@ -39,9 +39,14 @@ if (isUint8Array(value)) {
 	void bytes
 }
 
-if (isPlainObject<number>(value)) {
-	const record: Record<string | number | symbol, number> = value
+if (isPlainObject(value)) {
+	const record: Record<PropertyKey, unknown> = value
 	void record
+}
+
+// @ts-expect-error isPlainObject takes no type parameters
+if (isPlainObject<number>(value)) {
+	void value
 }
 
 const sameFunction: typeof isUint8array = isUint8Array
