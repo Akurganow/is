@@ -5,7 +5,9 @@ import {
 	isEmptyArray,
 	isEmptyObject,
 	isEmptyString,
+	isPlainObject,
 	isPrimitive,
+	isPromise,
 } from '../src'
 
 // These tests are checked at compile time by `npm run typecheck:tests`:
@@ -107,5 +109,23 @@ describe('type predicates', () => {
 			const n: 1 = fn
 			expect(typeof n).toBe('function')
 		}
+	})
+
+	test('isPlainObject and isPromise take no unchecked type parameters', () => {
+		const obj: unknown = { a: 'str' }
+		if (isPlainObject(obj)) {
+			const record: Record<PropertyKey, unknown> = obj
+			expect(record.a).toBe('str')
+		}
+		// @ts-expect-error isPlainObject takes no type parameters
+		expect(isPlainObject<number>(obj)).toBe(true)
+
+		const promise: unknown = Promise.resolve('ok')
+		if (isPromise(promise)) {
+			const p: Promise<unknown> = promise
+			expect(typeof p.then).toBe('function')
+		}
+		// @ts-expect-error isPromise takes no type parameters
+		expect(isPromise<number>(promise)).toBe(true)
 	})
 })
